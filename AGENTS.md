@@ -259,7 +259,9 @@ Do not change the request file format without updating examples, parser behavior
 
 ## Commit messages
 
-Commit messages follow Angular semantic-release conventions, even when semantic-release isn't set up. Format: `<type>(<scope>): <subject>`.
+Commit messages follow Angular semantic-release conventions. Format: `<type>(<scope>): <subject>`.
+
+Commit types drive releases. `release.config.cjs` configures `@semantic-release/commit-analyzer` with the Angular preset and does not set `releaseRules`, so the analyzer's default rules apply: `feat` bumps minor, `fix` and `perf` bump patch, a `BREAKING CHANGE:` footer bumps major, and a commit the Angular parser marks as a revert bumps patch. Other types do not release.
 
 Types:
 
